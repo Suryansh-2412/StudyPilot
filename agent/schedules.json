@@ -1,0 +1,32 @@
+{
+  "channels": {
+    "primary": "telegram",
+    "fallback": "web_chat"
+  },
+  "modelRouting": {
+    "visionAndPdfExtraction": "vision-capable-model",
+    "chatAndReplans": "fast-text-model"
+  },
+  "schedules": [
+    {
+      "id": "lab_followup",
+      "trigger": "end_of_lab_tuesday_1800",
+      "prompt": "Lab done? Tell me if it ran over."
+    },
+    {
+      "id": "nyquist_checkpoint",
+      "trigger": "45min_into_ch9_block",
+      "prompt": "45-min Nyquist checkpoint: can you sketch a basic plot from memory? If not, keep theory + stability criterion and drop plotting."
+    },
+    {
+      "id": "stop_and_sleep_nudge",
+      "trigger": "sleep_floor_2330",
+      "prompt": "Lights out now. Tired minds make sign and unit errors on paper."
+    },
+    {
+      "id": "exam_morning_prompt",
+      "trigger": "thursday_0630",
+      "prompt": "No new topics. Formula recall, one-page sheet, and one last Bode question."
+    }
+  ]
+}

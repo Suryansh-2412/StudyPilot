@@ -1,0 +1,15 @@
+{
+  "name": "evestudypilot",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Night-before-the-exam study agent: deterministic core (hours, marks, priority, replan, evidence gate).",
+  "engines": {
+    "node": ">=22.6.0"
+  },
+  "scripts": {
+    "test": "node --experimental-strip-types --disable-warning=ExperimentalWarning --test test/*.test.ts",
+    "demo": "node --experimental-strip-types --disable-warning=ExperimentalWarning demo.ts",
+    "serve": "node --experimental-strip-types --disable-warning=ExperimentalWarning src/server.ts"
+  }
+}

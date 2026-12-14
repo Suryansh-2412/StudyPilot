@@ -1,0 +1,62 @@
+{
+  "tools": [
+    {
+      "name": "hours_available",
+      "module": "src/core/time.ts",
+      "description": "Subtracts fixed commitments, meals, travel, and sleep floor; applies net study fraction (~0.83) and per-day cap."
+    },
+    {
+      "name": "marks_needed",
+      "module": "src/core/marks.ts",
+      "description": "Converts pass / written_marks / overall_percent targets into required marks on the 70-mark written paper."
+    },
+    {
+      "name": "clarify_marks_target",
+      "module": "src/core/marks.ts",
+      "description": "Resolves ambiguous numeric targets (e.g. 60 overall vs 60/70 written) before locking the target."
+    },
+    {
+      "name": "marks_per_hour",
+      "module": "src/core/priority.ts",
+      "description": "Ranks chapters by expected past-paper marks per hour to reach solving-alone level; hedges unsourced rumours."
+    },
+    {
+      "name": "build_plan",
+      "module": "src/core/plan.ts",
+      "description": "Allocates ranked chapters, timeboxes, recall-only post-cutoff blocks, and buffer across free intervals."
+    },
+    {
+      "name": "plan_fits",
+      "module": "src/core/plan.ts",
+      "hook": "pre_plan_display",
+      "description": "Mandatory gate: rejects any plan overlapping sleep, fixed commitments, exceeding per-day caps, or exceeding net hours."
+    },
+    {
+      "name": "replan",
+      "module": "src/core/plan.ts",
+      "description": "Absorbs lost study hours from buffer and lowest marks-per-hour blocks first; never touches sleep or fixed blocks."
+    },
+    {
+      "name": "audit_materials",
+      "module": "src/core/audit.ts",
+      "description": "Flags missing chapters, unreadable photo pages, unlabelled diagrams, and unsourced rumour conflicts."
+    },
+    {
+      "name": "check_ocr_lines",
+      "module": "src/core/audit.ts",
+      "description": "Flags low-confidence handwriting lines and cross-checks against standard Control Systems formulae."
+    },
+    {
+      "name": "evaluate_gate",
+      "module": "src/core/evidence.ts",
+      "hook": "pre_prediction",
+      "description": "Scores PYQ evidence across 6 components, enforces hard limits (min 3 distinct years, 60% coverage), and chooses Outcome A/B/C."
+    },
+    {
+      "name": "validate_predicted_question",
+      "module": "src/core/evidence.ts",
+      "hook": "pre_predicted_question_display",
+      "description": "Verifies every predicted question cites real, verified past-paper question IDs from a qualifying cluster."
+    }
+  ]
+}
